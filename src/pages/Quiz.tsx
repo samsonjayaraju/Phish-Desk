@@ -19,7 +19,7 @@ export default function Quiz() {
     return (
       <div className="card mx-auto max-w-lg text-center">
         <p className="text-5xl">{score >= 4 ? '🏆' : score >= 2 ? '👍' : '📚'}</p>
-        <h1 className="mt-3 text-2xl font-extrabold">You scored {score}/{QUESTIONS.length}</h1>
+        <h1 className="mt-3 text-4xl font-bold tracking-[-0.045em]">You scored {score}/{QUESTIONS.length}</h1>
         <p className="mt-2 text-slate-600">{score >= 4 ? 'Scam-proof! Share this with your friends.' : 'Keep these red flags in mind: fees, urgency, OTP requests and fake domains.'}</p>
         <div className="mt-6 flex justify-center gap-2">
           <button className="btn-ghost" onClick={() => { setI(0); setScore(0); setPicked(null); }}>Try again</button>

@@ -23,7 +23,7 @@ export default function Track() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="text-2xl font-extrabold">Track my report</h1>
+      <h1 className="text-4xl font-bold tracking-[-0.045em]">Track my report</h1>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (input.trim()) nav(`/track/${input.trim().toUpperCase()}`); }}>
         <input className="input uppercase" placeholder="PD-XXXXXX" value={input} onChange={(e) => setInput(e.target.value)} />
         <button className="btn-primary">Track</button>

@@ -34,7 +34,7 @@ export default function ReviewLogin() {
   return (
     <div className="mx-auto max-w-sm">
       <div className="card">
-        <h1 className="mb-1 text-xl font-extrabold">Reviewer {mode === 'login' ? 'login' : 'sign up'}</h1>
+        <h1 className="mb-1 text-xl font-bold">Reviewer {mode === 'login' ? 'login' : 'sign up'}</h1>
         <p className="mb-5 text-sm text-slate-500">Only campus reviewers can give verdicts.</p>
         <form onSubmit={submit} className="space-y-4">
           <div>

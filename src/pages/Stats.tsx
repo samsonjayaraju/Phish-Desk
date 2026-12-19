@@ -29,12 +29,12 @@ export default function Stats() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold">📈 Scam trends</h1>
-        <p className="text-slate-500">What students are reporting on campus.</p>
+        <h1 className="text-4xl font-bold tracking-[-0.045em]">Scam trends</h1>
+        <p className="mt-2 text-slate-500">What students are reporting on campus.</p>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[['Reports', s.totals.reports], ['Unique groups', s.totals.groups], ['Confirmed scams', s.totals.scams], ['Awaiting review', s.totals.open]].map(([l, v]) => (
-          <div key={l} className="card text-center"><p className="text-3xl font-extrabold text-indigo-700">{v}</p><p className="text-sm text-slate-500">{l}</p></div>
+          <div key={l} className="card text-center"><p className="text-3xl font-bold text-indigo-700">{v}</p><p className="text-sm text-slate-500">{l}</p></div>
         ))}
       </div>
       <div className="card">

@@ -27,7 +27,7 @@ export default function Result() {
     <div className="mx-auto max-w-2xl space-y-5">
       {data.groupVerdict === 'scam' && (
         <div className="rounded-2xl border-2 border-red-500 bg-red-600 p-5 text-white shadow-lg">
-          <p className="text-lg font-extrabold">🚨 Reviewers already confirmed this link as a SCAM.</p>
+          <p className="text-lg font-bold">🚨 Reviewers already confirmed this link as a SCAM.</p>
           <p className="text-sm text-red-100">Do not pay, reply or share any details. {data.reviewerNote}</p>
         </div>
       )}
@@ -41,7 +41,7 @@ export default function Result() {
 
       <div className="card">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-extrabold">Instant check</h1>
+          <h1 className="text-xl font-bold">Instant check</h1>
           <RiskBadge risk={data.risk} score={data.score} big />
         </div>
         <FlagList flags={data.flags} />
@@ -56,7 +56,7 @@ export default function Result() {
 
       <div className="card text-center">
         <p className="text-sm text-slate-500">Your tracking code</p>
-        <p className="my-2 text-3xl font-extrabold tracking-widest text-indigo-700">{data.code}</p>
+        <p className="my-2 text-3xl font-bold tracking-widest text-indigo-700">{data.code}</p>
         <div className="flex justify-center gap-2">
           <button className="btn-ghost" onClick={() => { navigator.clipboard?.writeText(data.code); setCopied(true); }}>{copied ? 'Copied ✓' : 'Copy code'}</button>
           <Link className="btn-primary" to={`/track/${data.code}`}>Track status</Link>

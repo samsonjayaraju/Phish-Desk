@@ -1,21 +1,128 @@
 @import "tailwindcss";
 
-/* Apple system typography (SF Pro on Mac/iOS) everywhere, including code-like text. */
-@theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+/* Dark mode follows the .dark class on <html> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens, inspired by Git Rescue: monochrome ink on white, hairline borders, soft semantic colours.
+  Tailwind palette names are remapped to these variables, so every page switches theme automatically.
+*/
+:root {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f6f6f5;
+  --subtle-2: #efefed;
+  --line: #e6e6e3;
+  --line-strong: #d4d5d1;
+  --muted-light: #8b8d87;
+  --muted: #676963;
+  --ink-soft: #4b4d48;
+  --ink-2: #2f312d;
+  --ink-1: #1c1d1a;
+  --ink: #121311;
+  --accent-mid: #3f413c;
+  --green: #187d45; --green-strong: #136338; --green-mid: #2f9e5f; --green-bg: #e9f7ef; --green-line: #c7ebd5;
+  --amber: #93620c; --amber-mid: #c48a1d; --amber-bg: #fff6dd; --amber-line: #f3e2b0;
+  --red: #ac3232; --red-strong: #8a2626; --red-mid: #d24a4a; --red-bg: #fff0ef; --red-bg-2: #ffe3e1; --red-line: #f6cdca;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #090a09;
+  --surface: #111210;
+  --subtle: #171815;
+  --subtle-2: #1e1f1c;
+  --line: #2a2c27;
+  --line-strong: #3a3c37;
+  --muted-light: #7f827a;
+  --muted: #a0a29b;
+  --ink-soft: #b8bab3;
+  --ink-2: #d4d6cf;
+  --ink-1: #e6e7e2;
+  --ink: #f5f5f2;
+  --accent-mid: #c8cac3;
+  --green: #6ad69c; --green-strong: #8be0b2; --green-mid: #6ad69c; --green-bg: #12291c; --green-line: #1f4430;
+  --amber: #e6bd66; --amber-mid: #e6bd66; --amber-bg: #2c2515; --amber-line: #45391c;
+  --red: #f3938d; --red-strong: #f6aaa5; --red-mid: #e87c76; --red-bg: #321817; --red-bg-2: #3d1c1b; --red-line: #522624;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  --color-page: var(--page);
+  --color-white: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  --color-slate-50: var(--subtle);
+  --color-slate-100: var(--subtle-2);
+  --color-slate-200: var(--line);
+  --color-slate-300: var(--line-strong);
+  --color-slate-400: var(--muted-light);
+  --color-slate-500: var(--muted);
+  --color-slate-600: var(--ink-soft);
+  --color-slate-700: var(--ink-2);
+  --color-slate-800: var(--ink-1);
+  --color-slate-900: var(--ink);
+
+  --color-indigo-50: var(--subtle);
+  --color-indigo-100: var(--subtle-2);
+  --color-indigo-200: var(--line);
+  --color-indigo-300: var(--line-strong);
+  --color-indigo-500: var(--accent-mid);
+  --color-indigo-600: var(--ink);
+  --color-indigo-700: var(--ink);
+  --color-indigo-900: var(--ink);
+
+  --color-violet-100: var(--subtle-2);
+  --color-violet-500: var(--accent-mid);
+  --color-violet-800: var(--ink);
+  --color-sky-100: var(--subtle-2);
+  --color-sky-800: var(--ink-2);
+
+  --color-emerald-50: var(--green-bg);
+  --color-emerald-100: var(--green-bg);
+  --color-emerald-200: var(--green-line);
+  --color-emerald-300: var(--green-line);
+  --color-emerald-500: var(--green-mid);
+  --color-emerald-600: var(--green);
+  --color-emerald-800: var(--green);
+  --color-emerald-900: var(--green-strong);
+
+  --color-amber-50: var(--amber-bg);
+  --color-amber-100: var(--amber-bg);
+  --color-amber-200: var(--amber-line);
+  --color-amber-500: var(--amber-mid);
+  --color-amber-800: var(--amber);
+
+  --color-red-50: var(--red-bg);
+  --color-red-100: var(--red-bg-2);
+  --color-red-200: var(--red-line);
+  --color-red-300: var(--red-line);
+  --color-red-500: var(--red-mid);
+  --color-red-600: var(--red);
+  --color-red-700: var(--red);
+  --color-red-800: var(--red-strong);
+  --color-red-900: var(--red-strong);
 }
 
 @layer base {
-  html { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "tnum" 0; }
-  body { letter-spacing: -0.011em; }
-  h1, h2, h3 { letter-spacing: -0.022em; }
-  input, textarea, button, select { font-family: inherit; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+  body { background: var(--page); color: var(--ink); letter-spacing: -0.011em; transition: background-color 200ms ease, color 200ms ease; }
+  h1, h2, h3 { letter-spacing: -0.03em; }
+  input, textarea, button, select { font: inherit; }
+  ::selection { background: var(--ink); color: var(--page); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  em.serif { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.045em; }
 }
 
-@utility card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700; }
-@utility btn-ghost { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
-@utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100; }
+@utility card { @apply rounded-2xl border border-slate-200 bg-white p-5; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[11px] px-[18px] text-sm font-semibold transition hover:-translate-y-px disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45; }
+@utility btn-primary { @apply btn bg-ink text-page hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-slate-200 bg-white text-ink hover:bg-slate-50; }
+@utility input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-slate-400 focus:border-slate-400 focus:ring-4 focus:ring-slate-100; }
 @utility label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.11em] text-muted; }

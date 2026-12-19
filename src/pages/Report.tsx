@@ -34,8 +34,8 @@ export default function Report() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-extrabold">Report a suspicious message</h1>
-      <p className="mb-6 text-slate-500">Anonymous. You'll get a tracking code to follow the review.</p>
+      <h1 className="text-4xl font-bold tracking-[-0.045em]">Report a suspicious message</h1>
+      <p className="mt-2 mb-8 text-slate-500">Anonymous. You'll get a tracking code to follow the review.</p>
       <form onSubmit={submit} className="card space-y-5">
         <div>
           <div className="flex items-end justify-between">

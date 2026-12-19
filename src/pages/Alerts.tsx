@@ -20,8 +20,8 @@ export default function Alerts() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">📢 Scam alert board</h1>
-          <p className="text-slate-500">Links and messages our reviewers confirmed as scams. If you got one of these, don't respond.</p>
+          <h1 className="text-4xl font-bold tracking-[-0.045em]">Scam alert board</h1>
+          <p className="mt-2 text-slate-500">Links and messages our reviewers confirmed as scams. If you got one of these, don't respond.</p>
         </div>
         <input className="input max-w-xs" placeholder="Search domain or keyword…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>

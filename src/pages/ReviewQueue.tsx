@@ -33,7 +33,7 @@ export default function ReviewQueue() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">Review queue</h1>
+          <h1 className="text-4xl font-bold tracking-[-0.045em]">Review queue</h1>
           <p className="text-sm text-slate-500">Grouped by link. Most-reported first, then highest risk.</p>
         </div>
         <div className="flex items-center gap-3 text-sm">
@@ -51,9 +51,9 @@ export default function ReviewQueue() {
       {rows && rows.length === 0 && <p className="card text-center text-slate-500">🎉 Nothing here. The queue is clear.</p>}
       <div className="space-y-3">
         {rows?.map((g) => (
-          <Link key={g.id} to={`/review/${g.id}`} className="card flex flex-col gap-2 transition hover:border-indigo-300 hover:shadow-md sm:flex-row sm:items-center">
+          <Link key={g.id} to={`/review/${g.id}`} className="card flex flex-col gap-2 transition hover:border-indigo-300 hover:bg-slate-50 sm:flex-row sm:items-center">
             <div className="flex w-20 shrink-0 flex-col items-center rounded-xl bg-indigo-50 py-2">
-              <span className="text-2xl font-extrabold text-indigo-700">{g.report_count}</span>
+              <span className="text-4xl font-bold tracking-[-0.045em] text-indigo-700">{g.report_count}</span>
               <span className="text-[10px] font-semibold uppercase text-indigo-500">reports</span>
             </div>
             <div className="min-w-0 flex-1">
