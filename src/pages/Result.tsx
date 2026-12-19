@@ -56,7 +56,7 @@ export default function Result() {
 
       <div className="card text-center">
         <p className="text-sm text-slate-500">Your tracking code</p>
-        <p className="my-2 font-mono text-3xl font-extrabold tracking-widest text-indigo-700">{data.code}</p>
+        <p className="my-2 text-3xl font-extrabold tracking-widest text-indigo-700">{data.code}</p>
         <div className="flex justify-center gap-2">
           <button className="btn-ghost" onClick={() => { navigator.clipboard?.writeText(data.code); setCopied(true); }}>{copied ? 'Copied ✓' : 'Copy code'}</button>
           <Link className="btn-primary" to={`/track/${data.code}`}>Track status</Link>

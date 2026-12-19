@@ -45,7 +45,7 @@ export default function Home() {
             if (code.trim()) nav(`/track/${code.trim().toUpperCase()}`);
           }}
         >
-          <input className="input font-mono uppercase" placeholder="PD-XXXXXX" value={code} onChange={(e) => setCode(e.target.value)} />
+          <input className="input uppercase" placeholder="PD-XXXXXX" value={code} onChange={(e) => setCode(e.target.value)} />
           <button className="btn-primary">Track</button>
         </form>
       </section>

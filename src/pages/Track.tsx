@@ -25,17 +25,17 @@ export default function Track() {
     <div className="mx-auto max-w-2xl space-y-5">
       <h1 className="text-2xl font-extrabold">Track my report</h1>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (input.trim()) nav(`/track/${input.trim().toUpperCase()}`); }}>
-        <input className="input font-mono uppercase" placeholder="PD-XXXXXX" value={input} onChange={(e) => setInput(e.target.value)} />
+        <input className="input uppercase" placeholder="PD-XXXXXX" value={input} onChange={(e) => setInput(e.target.value)} />
         <button className="btn-primary">Track</button>
       </form>
-      {!code && <p className="text-sm text-slate-500">Try a demo code: <button className="font-mono text-indigo-600 hover:underline" onClick={() => nav('/track/PD-DEMO05')}>PD-DEMO05</button> (resolved) or <button className="font-mono text-indigo-600 hover:underline" onClick={() => nav('/track/PD-DEMO01')}>PD-DEMO01</button> (pending)</p>}
+      {!code && <p className="text-sm text-slate-500">Try a demo code: <button className="text-indigo-600 hover:underline" onClick={() => nav('/track/PD-DEMO05')}>PD-DEMO05</button> (resolved) or <button className="text-indigo-600 hover:underline" onClick={() => nav('/track/PD-DEMO01')}>PD-DEMO01</button> (pending)</p>}
       {loading && <Spinner />}
       {error && <ErrorBox msg={error} />}
       {data && (
         <>
           <div className="card">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-lg font-bold text-indigo-700">{data.tracking_code}</p>
+              <p className="text-lg font-bold text-indigo-700">{data.tracking_code}</p>
               <StatusBadge status={data.status} />
             </div>
             <Timeline status={data.status} verdict={data.verdict} createdAt={data.created_at} viewedAt={data.first_viewed_at} reviewedAt={data.reviewed_at} note={data.reviewer_note} />
@@ -48,7 +48,7 @@ export default function Track() {
               </div>
             </div>
             <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm text-slate-700">{data.message_text}</p>
-            {data.raw_url && <p className="break-all font-mono text-xs text-slate-500">🔗 {data.raw_url}</p>}
+            {data.raw_url && <p className="break-all text-xs text-slate-500">🔗 {data.raw_url}</p>}
             {data.report_count > 1 && <p className="text-sm text-indigo-700">👥 {data.report_count} students reported this link in total.</p>}
             <FlagList flags={data.flags} />
           </div>

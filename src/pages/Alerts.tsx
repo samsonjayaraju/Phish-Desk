@@ -38,8 +38,8 @@ export default function Alerts() {
               </div>
               <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{r.report_count} report{r.report_count > 1 ? 's' : ''}</span>
             </div>
-            <p className="break-all font-mono text-base font-bold text-red-700">{r.domain || 'Message without link'}</p>
-            {r.url && <p className="break-all font-mono text-xs text-slate-400">{r.url}</p>}
+            <p className="break-all text-base font-bold text-red-700">{r.domain || 'Message without link'}</p>
+            {r.url && <p className="break-all text-xs text-slate-400">{r.url}</p>}
             {r.sample_message && <p className="mt-3 line-clamp-3 rounded-lg bg-slate-50 p-3 text-sm italic text-slate-600">"{r.sample_message}"</p>}
             {r.reviewer_note && <p className="mt-3 text-sm text-slate-800">💬 <b>Reviewer:</b> {r.reviewer_note}</p>}
             {r.warning_signs?.length > 0 && (

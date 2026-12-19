@@ -57,7 +57,7 @@ export default function ReviewQueue() {
               <span className="text-[10px] font-semibold uppercase text-indigo-500">reports</span>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-mono font-bold">{g.domain || '📝 Message (no link)'}</p>
+              <p className="truncate font-bold">{g.domain || '📝 Message (no link)'}</p>
               <p className="truncate text-sm text-slate-500">{g.latest_message}</p>
               <p className="text-xs text-slate-400">{CATEGORY_LABEL[g.category]} · updated {timeAgo(g.updated_at)}</p>
             </div>
