@@ -8,9 +8,9 @@ function Bars({ items, color }: { items: { label: string; count: number }[]; col
     <div className="space-y-2">
       {items.map((i) => (
         <div key={i.label} className="flex items-center gap-3 text-sm">
-          <span className="w-44 shrink-0 truncate text-slate-600" title={i.label}>{i.label}</span>
+          <span className="w-36 shrink-0 text-xs leading-tight text-slate-600 sm:w-44" title={i.label}>{i.label}</span>
           <div className="h-6 flex-1 rounded-md bg-slate-100">
-            <div className={`flex h-6 items-center justify-end rounded-md px-2 text-xs font-semibold text-white ${color}`} style={{ width: `${Math.max(8, (i.count / max) * 100)}%` }}>{i.count}</div>
+            <div className={`flex h-6 items-center justify-end rounded-md px-2 text-xs font-semibold text-onsolid ${color}`} style={{ width: `${Math.max(8, (i.count / max) * 100)}%` }}>{i.count}</div>
           </div>
         </div>
       ))}
@@ -41,17 +41,17 @@ export default function Stats() {
         <h2 className="mb-4 font-bold">Reports per day (last 14 days)</h2>
         <div className="flex h-44 items-end gap-1.5">
           {s.byDay.map((d: any) => (
-            <div key={d.day} className="group flex flex-1 flex-col items-center justify-end gap-1">
-              <span className="text-[10px] font-semibold text-slate-500 opacity-0 group-hover:opacity-100">{d.count}</span>
-              <div className="w-full rounded-t-md bg-indigo-500 transition group-hover:bg-indigo-600" style={{ height: `${(d.count / maxDay) * 100}%`, minHeight: d.count ? 4 : 1 }} />
+            <div key={d.day} className="group flex h-full flex-1 flex-col items-center justify-end gap-1">
+              <span className="text-[10px] font-semibold text-slate-500">{d.count || ""}</span>
+              <div className="w-full rounded-t-md bg-slate-800 transition group-hover:bg-ink" style={{ height: `${(d.count / maxDay) * 80}%`, minHeight: d.count ? 4 : 1 }} />
               <span className="text-[10px] text-slate-400">{d.day.slice(8)}</span>
             </div>
           ))}
         </div>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="card"><h2 className="mb-4 font-bold">By category</h2><Bars color="bg-violet-500" items={s.byCategory.map((c: any) => ({ label: CATEGORY_LABEL[c.category] || c.category, count: c.count }))} /></div>
-        <div className="card"><h2 className="mb-4 font-bold">Most common warning signs</h2><Bars color="bg-red-500" items={s.topSigns} /></div>
+        <div className="card"><h2 className="mb-4 font-bold">By category</h2><Bars color="bg-slate-800" items={s.byCategory.map((c: any) => ({ label: CATEGORY_LABEL[c.category] || c.category, count: c.count }))} /></div>
+        <div className="card"><h2 className="mb-4 font-bold">Most common warning signs</h2><Bars color="bg-danger" items={s.topSigns} /></div>
       </div>
     </div>
   );

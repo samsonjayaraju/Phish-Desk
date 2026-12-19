@@ -19,7 +19,7 @@ export default function Timeline({ status, verdict, createdAt, viewedAt, reviewe
             {s.title} {s.key === 'resolved' && s.done && <span className="ml-2 align-middle"><VerdictBadge verdict={verdict} /></span>}
           </p>
           {s.done && s.when && <p className="text-xs text-slate-500">{s.when}</p>}
-          {s.key === 'resolved' && s.done && note && <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">💬 Reviewer: {note}</p>}
+          {s.key === 'resolved' && s.done && note && <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-700"><span className="font-semibold text-ink">Reviewer note:</span> {note}</p>}
         </li>
       ))}
     </ol>

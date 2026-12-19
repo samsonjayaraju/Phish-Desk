@@ -24,6 +24,7 @@
   --green: #187d45; --green-strong: #136338; --green-mid: #2f9e5f; --green-bg: #e9f7ef; --green-line: #c7ebd5;
   --amber: #93620c; --amber-mid: #c48a1d; --amber-bg: #fff6dd; --amber-line: #f3e2b0;
   --red: #ac3232; --red-strong: #8a2626; --red-mid: #d24a4a; --red-bg: #fff0ef; --red-bg-2: #ffe3e1; --red-line: #f6cdca;
+  --solid-red: #c0392f; --solid-green: #1d8a4e; --solid-amber: #b7791f;
   color-scheme: light;
 }
 
@@ -44,6 +45,7 @@
   --green: #6ad69c; --green-strong: #8be0b2; --green-mid: #6ad69c; --green-bg: #12291c; --green-line: #1f4430;
   --amber: #e6bd66; --amber-mid: #e6bd66; --amber-bg: #2c2515; --amber-line: #45391c;
   --red: #f3938d; --red-strong: #f6aaa5; --red-mid: #e87c76; --red-bg: #321817; --red-bg-2: #3d1c1b; --red-line: #522624;
+  --solid-red: #b8352c; --solid-green: #1f7a47; --solid-amber: #a86d17;
   color-scheme: dark;
 }
 
@@ -56,6 +58,10 @@
   --color-white: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-danger: var(--solid-red);
+  --color-success: var(--solid-green);
+  --color-warning: var(--solid-amber);
+  --color-onsolid: #ffffff;
 
   --color-slate-50: var(--subtle);
   --color-slate-100: var(--subtle-2);

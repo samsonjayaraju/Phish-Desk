@@ -18,7 +18,7 @@ export default function Quiz() {
   if (done)
     return (
       <div className="card mx-auto max-w-lg text-center">
-        <p className="text-5xl">{score >= 4 ? '🏆' : score >= 2 ? '👍' : '📚'}</p>
+        <p className="eyebrow">Quiz complete</p>
         <h1 className="mt-3 text-4xl font-bold tracking-[-0.045em]">You scored {score}/{QUESTIONS.length}</h1>
         <p className="mt-2 text-slate-600">{score >= 4 ? 'Scam-proof! Share this with your friends.' : 'Keep these red flags in mind: fees, urgency, OTP requests and fake domains.'}</p>
         <div className="mt-6 flex justify-center gap-2">
@@ -32,7 +32,7 @@ export default function Quiz() {
   return (
     <div className="mx-auto max-w-lg space-y-4">
       <div className="flex items-center justify-between text-sm text-slate-500">
-        <span className="font-semibold text-indigo-700">🧠 Scam awareness quiz</span>
+        <span className="font-semibold text-ink">Scam awareness quiz</span>
         <span>Question {i + 1} of {QUESTIONS.length} · Score {score}</span>
       </div>
       <div className="h-2 rounded-full bg-slate-200"><div className="h-2 rounded-full bg-indigo-600 transition-all" style={{ width: `${(i / QUESTIONS.length) * 100}%` }} /></div>
@@ -50,7 +50,7 @@ export default function Quiz() {
         </div>
         {picked !== null && (
           <>
-            <p className={`rounded-xl p-3 text-sm ${picked === Q.answer ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>{picked === Q.answer ? '✅ Correct! ' : '❌ Not quite. '}{Q.why}</p>
+            <p className={`rounded-xl p-3 text-sm ${picked === Q.answer ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}><b>{picked === Q.answer ? 'Correct. ' : 'Not quite. '}</b>{Q.why}</p>
             <button className="btn-primary w-full" onClick={() => { setI(i + 1); setPicked(null); }}>{i + 1 === QUESTIONS.length ? 'See result' : 'Next question'}</button>
           </>
         )}

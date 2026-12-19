@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, CATEGORY_LABEL } from '../lib/api';
 import Timeline from '../components/Timeline';
+import { LinkIcon, UsersIcon } from '../components/icons';
 import { ErrorBox, FlagList, RiskBadge, Spinner, StatusBadge } from '../components/ui';
 
 export default function Track() {
@@ -48,8 +49,8 @@ export default function Track() {
               </div>
             </div>
             <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm text-slate-700">{data.message_text}</p>
-            {data.raw_url && <p className="break-all text-xs text-slate-500">🔗 {data.raw_url}</p>}
-            {data.report_count > 1 && <p className="text-sm text-indigo-700">👥 {data.report_count} students reported this link in total.</p>}
+            {data.raw_url && <p className="flex items-start gap-1.5 break-all text-xs text-slate-500"><LinkIcon className="mt-0.5 shrink-0" /> {data.raw_url}</p>}
+            {data.report_count > 1 && <p className="flex items-center gap-2 text-sm text-ink"><UsersIcon size={16} /> {data.report_count} students reported this link in total.</p>}
             <FlagList flags={data.flags} />
           </div>
         </>

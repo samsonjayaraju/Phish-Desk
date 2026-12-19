@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, CATEGORY_LABEL, timeAgo } from '../lib/api';
+import { NoteIcon, WarnIcon } from '../components/icons';
 import { ErrorBox, Spinner } from '../components/ui';
 
 export default function Alerts() {
@@ -31,20 +32,20 @@ export default function Alerts() {
       <div className="grid gap-4 md:grid-cols-2">
         {filtered?.map((r) => (
           <article key={r.id} className="card border-l-4 border-l-red-500">
-            <div className="mb-2 flex items-start justify-between gap-2">
-              <div>
-                <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold uppercase text-white">Scam</span>
-                <span className="ml-2 text-xs text-slate-500">{CATEGORY_LABEL[r.category]} · confirmed {timeAgo(r.reviewed_at)}</span>
+            <div className="mb-3 flex items-start justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="rounded-full bg-danger px-2.5 py-0.5 text-xs font-bold uppercase text-onsolid">Scam</span>
+                <span className="text-xs text-slate-500">{CATEGORY_LABEL[r.category]} · confirmed {timeAgo(r.reviewed_at)}</span>
               </div>
               <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{r.report_count} report{r.report_count > 1 ? 's' : ''}</span>
             </div>
             <p className="break-all text-base font-bold text-red-700">{r.domain || 'Message without link'}</p>
             {r.url && <p className="break-all text-xs text-slate-400">{r.url}</p>}
-            {r.sample_message && <p className="mt-3 line-clamp-3 rounded-lg bg-slate-50 p-3 text-sm italic text-slate-600">"{r.sample_message}"</p>}
-            {r.reviewer_note && <p className="mt-3 text-sm text-slate-800">💬 <b>Reviewer:</b> {r.reviewer_note}</p>}
+            {r.sample_message && <div className="mt-3 rounded-lg bg-slate-50 p-3 text-sm italic text-slate-600"><p className="line-clamp-3">"{r.sample_message}"</p></div>}
+            {r.reviewer_note && <p className="mt-3 flex gap-2 text-sm text-slate-800"><NoteIcon className="mt-[3px] shrink-0 text-slate-500" /><span><b>Reviewer:</b> {r.reviewer_note}</span></p>}
             {r.warning_signs?.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {r.warning_signs.map((w: string) => <span key={w} className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-red-100">⚠️ {w}</span>)}
+                {r.warning_signs.map((w: string) => <span key={w} className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-red-100"><WarnIcon size={11} /> {w}</span>)}
               </div>
             )}
           </article>

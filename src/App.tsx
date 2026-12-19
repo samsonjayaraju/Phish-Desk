@@ -21,6 +21,17 @@ const nav = [
   { to: '/review', label: 'Reviewer' },
 ];
 
+function NotFound() {
+  return (
+    <div className="flex flex-col items-center py-24 text-center">
+      <span className="font-mono text-[11px] text-muted">404</span>
+      <h1 className="mt-4 mb-3 max-w-xl text-[clamp(40px,6vw,64px)] font-bold leading-none tracking-[-0.05em]">This page <em className="serif">doesn't exist.</em></h1>
+      <p className="mb-7 text-muted">The link may be wrong, or the page was moved.</p>
+      <Link to="/" className="btn-primary">Back to home</Link>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -40,9 +51,9 @@ export default function App() {
             <ThemeToggle />
           </nav>
         </div>
-        <div className="mx-auto flex w-[min(1180px,calc(100%-40px))] gap-1 overflow-x-auto border-b border-slate-200 py-2 md:hidden">
+        <div className="mx-auto grid w-[min(1180px,calc(100%-40px))] grid-cols-6 border-b border-slate-200 py-2 md:hidden">
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => `shrink-0 rounded-lg px-2.5 py-1 text-[13px] font-medium ${isActive ? 'bg-slate-100 text-ink' : 'text-muted'}`}>
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-lg py-1 text-center text-[12px] font-medium ${isActive ? 'bg-slate-100 text-ink' : 'text-muted'}`}>
               {n.label}
             </NavLink>
           ))}
@@ -61,7 +72,7 @@ export default function App() {
           <Route path="/review/login" element={<ReviewLogin />} />
           <Route path="/review" element={<ReviewQueue />} />
           <Route path="/review/:id" element={<ReviewGroup />} />
-          <Route path="*" element={<p className="text-center text-slate-500">Page not found. <Link className="text-indigo-600" to="/">Go home</Link></p>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <footer className="mx-auto grid w-[min(1180px,calc(100%-40px))] gap-4 border-t border-slate-200 py-7 text-[11px] text-muted sm:grid-cols-[1fr_auto_1fr] sm:items-center">

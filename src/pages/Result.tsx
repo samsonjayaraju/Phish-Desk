@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { api, type Flag, type Risk, type Verdict } from '../lib/api';
+import { CheckCircleIcon, ShieldAlertIcon, UsersIcon } from '../components/icons';
 import { ErrorBox, FlagList, RiskBadge, Spinner } from '../components/ui';
 
 type R = { code: string; score: number; risk: Risk; flags: Flag[]; groupReportCount: number; groupStatus: string; groupVerdict: Verdict | null; reviewerNote: string | null; urlWarning?: string | null };
@@ -26,15 +27,21 @@ export default function Result() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       {data.groupVerdict === 'scam' && (
-        <div className="rounded-2xl border-2 border-red-500 bg-red-600 p-5 text-white shadow-lg">
-          <p className="text-lg font-bold">🚨 Reviewers already confirmed this link as a SCAM.</p>
-          <p className="text-sm text-red-100">Do not pay, reply or share any details. {data.reviewerNote}</p>
+        <div className="flex gap-3 rounded-2xl bg-danger p-5 text-onsolid">
+          <ShieldAlertIcon className="mt-0.5 shrink-0" />
+          <div>
+            <p className="text-lg font-bold">Reviewers already confirmed this link as a scam.</p>
+            <p className="text-sm opacity-90">Do not pay, reply or share any details. {data.reviewerNote}</p>
+          </div>
         </div>
       )}
       {data.groupVerdict === 'safe' && (
-        <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-900">
-          <p className="font-bold">✅ Reviewers checked this link before and marked it safe.</p>
-          {data.reviewerNote && <p className="text-sm">{data.reviewerNote}</p>}
+        <div className="flex gap-3 rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-emerald-900">
+          <CheckCircleIcon className="mt-0.5 shrink-0" />
+          <div>
+            <p className="font-bold">Reviewers checked this link before and marked it safe.</p>
+            {data.reviewerNote && <p className="text-sm">{data.reviewerNote}</p>}
+          </div>
         </div>
       )}
       {data.urlWarning && <ErrorBox msg={data.urlWarning} />}
@@ -49,7 +56,7 @@ export default function Result() {
 
       {others > 0 && (
         <div className="card flex items-center gap-3 border-indigo-200 bg-indigo-50">
-          <span className="text-2xl">👥</span>
+          <UsersIcon className="shrink-0" />
           <p className="text-indigo-900"><b>{others} other student{others > 1 ? 's' : ''}</b> reported this same link. Your report was added to the group.</p>
         </div>
       )}

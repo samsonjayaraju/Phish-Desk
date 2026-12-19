@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, CATEGORY_LABEL, riskFromScore, timeAgo, type Verdict } from '../lib/api';
+import { LinkIcon } from '../components/icons';
 import { useReviewer } from '../lib/useReviewer';
 import { ErrorBox, FlagList, RiskBadge, Spinner, StatusBadge, VerdictBadge } from '../components/ui';
 
-const OPTIONS: { v: Verdict; label: string; cls: string }[] = [
-  { v: 'safe', label: '✅ Safe', cls: 'border-emerald-500 bg-emerald-50 text-emerald-800' },
-  { v: 'suspicious', label: '⚠️ Suspicious', cls: 'border-amber-500 bg-amber-50 text-amber-800' },
-  { v: 'scam', label: '🚨 Scam', cls: 'border-red-500 bg-red-50 text-red-800' },
+const OPTIONS: { v: Verdict; label: string; dot: string; cls: string }[] = [
+  { v: 'safe', label: 'Safe', dot: 'bg-success', cls: 'border-emerald-500 bg-emerald-50 text-emerald-800' },
+  { v: 'suspicious', label: 'Suspicious', dot: 'bg-warning', cls: 'border-amber-500 bg-amber-50 text-amber-800' },
+  { v: 'scam', label: 'Scam', dot: 'bg-danger', cls: 'border-red-500 bg-red-50 text-red-800' },
 ];
 
 export default function ReviewGroup() {
@@ -78,7 +79,7 @@ export default function ReviewGroup() {
                 <span className="flex items-center gap-2">{timeAgo(r.created_at)} <RiskBadge risk={riskFromScore(r.risk_score)} score={r.risk_score} /></span>
               </div>
               <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-sm">{r.message_text}</p>
-              {r.raw_url && <p className="break-all text-xs text-slate-500">🔗 {r.raw_url}</p>}
+              {r.raw_url && <p className="flex items-start gap-1.5 break-all text-xs text-slate-500"><LinkIcon className="mt-0.5 shrink-0" /> {r.raw_url}</p>}
               <FlagList flags={r.flags} />
             </div>
           ))}
@@ -90,8 +91,8 @@ export default function ReviewGroup() {
             <p className="text-xs text-slate-500">Applies to all {g.report_count} report{g.report_count > 1 ? 's' : ''} in this group. "Scam" publishes it on the alert board.</p>
             <div className="grid gap-2">
               {OPTIONS.map((o) => (
-                <button key={o.v} onClick={() => { setVerdict(o.v); setSaved(false); }} className={`rounded-xl border-2 px-4 py-2.5 text-left font-semibold transition ${verdict === o.v ? o.cls : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}`}>
-                  {o.label}
+                <button key={o.v} onClick={() => { setVerdict(o.v); setSaved(false); }} className={`flex items-center gap-2.5 rounded-xl border-2 px-4 py-2.5 text-left font-semibold transition ${verdict === o.v ? o.cls : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}`}>
+                  <span className={`h-2.5 w-2.5 rounded-full ${o.dot}`} />{o.label}
                 </button>
               ))}
             </div>

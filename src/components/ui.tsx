@@ -1,4 +1,5 @@
 import type { Flag, Risk, Status, Verdict } from '../lib/api';
+import { WarnIcon } from './icons';
 
 const RISK_STYLE: Record<Risk, string> = {
   low: 'bg-emerald-100 text-emerald-800 ring-emerald-200',
@@ -16,9 +17,9 @@ export function RiskBadge({ risk, score, big }: { risk: Risk; score?: number; bi
 }
 
 const VERDICT_STYLE: Record<Verdict, string> = {
-  safe: 'bg-emerald-600 text-white',
-  suspicious: 'bg-amber-500 text-white',
-  scam: 'bg-red-600 text-white',
+  safe: 'bg-success text-onsolid',
+  suspicious: 'bg-warning text-onsolid',
+  scam: 'bg-danger text-onsolid',
 };
 
 export function VerdictBadge({ verdict }: { verdict: Verdict | null }) {
@@ -30,7 +31,7 @@ export function StatusBadge({ status }: { status: Status }) {
   const map: Record<Status, string> = {
     submitted: 'bg-sky-100 text-sky-800',
     under_review: 'bg-violet-100 text-violet-800',
-    resolved: 'bg-slate-800 text-white',
+    resolved: 'bg-ink text-page',
   };
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${map[status]}`}>{status.replace('_', ' ')}</span>;
 }
@@ -42,7 +43,7 @@ export function FlagList({ flags }: { flags: Flag[] }) {
     <ul className="space-y-2.5">
       {flags.map((f) => (
         <li key={f.rule} className="flex gap-3 rounded-xl border border-red-100 bg-red-50/60 p-3.5">
-          <span className="mt-0.5 text-lg leading-none">⚠️</span>
+          <WarnIcon size={18} className="mt-0.5 shrink-0 text-red-600" />
           <div>
             <p className="font-semibold text-red-900">{f.label} <span className="ml-1 text-xs font-medium text-red-500">+{f.weight}</span></p>
             <p className="text-sm text-slate-700">{f.explanation}</p>

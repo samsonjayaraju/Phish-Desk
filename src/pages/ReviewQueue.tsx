@@ -34,7 +34,7 @@ export default function ReviewQueue() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-4xl font-bold tracking-[-0.045em]">Review queue</h1>
-          <p className="text-sm text-slate-500">Grouped by link. Most-reported first, then highest risk.</p>
+          <p className="mt-2 text-sm text-slate-500">Grouped by link. Most-reported first, then highest risk.</p>
         </div>
         <div className="flex items-center gap-3 text-sm">
           <span className="text-slate-500">{session.user.email}</span>
@@ -48,7 +48,7 @@ export default function ReviewQueue() {
       </div>
       {error && <ErrorBox msg={error} />}
       {!rows && !error && <Spinner />}
-      {rows && rows.length === 0 && <p className="card text-center text-slate-500">🎉 Nothing here. The queue is clear.</p>}
+      {rows && rows.length === 0 && <p className="card text-center text-slate-500">Nothing here. The queue is clear.</p>}
       <div className="space-y-3">
         {rows?.map((g) => (
           <Link key={g.id} to={`/review/${g.id}`} className="card flex flex-col gap-2 transition hover:border-indigo-300 hover:bg-slate-50 sm:flex-row sm:items-center">
@@ -57,7 +57,7 @@ export default function ReviewQueue() {
               <span className="text-[10px] font-semibold uppercase text-indigo-500">reports</span>
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-bold">{g.domain || '📝 Message (no link)'}</p>
+              <p className="truncate font-bold">{g.domain || 'Message without a link'}</p>
               <p className="truncate text-sm text-slate-500">{g.latest_message}</p>
               <p className="text-xs text-slate-400">{CATEGORY_LABEL[g.category]} · updated {timeAgo(g.updated_at)}</p>
             </div>
