@@ -1,0 +1,55 @@
+import { useEffect, useMemo, useState } from 'react';
+import { api, CATEGORY_LABEL, timeAgo } from '../lib/api';
+import { ErrorBox, Spinner } from '../components/ui';
+
+export default function Alerts() {
+  const [rows, setRows] = useState<any[] | null>(null);
+  const [error, setError] = useState('');
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    api('/alerts').then(setRows).catch((e) => setError(e.message));
+  }, []);
+
+  const filtered = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    if (!rows || !s) return rows;
+    return rows.filter((r) => [r.domain, r.url, r.reviewer_note, r.sample_message, r.category].join(' ').toLowerCase().includes(s));
+  }, [rows, q]);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-extrabold">📢 Scam alert board</h1>
+          <p className="text-slate-500">Links and messages our reviewers confirmed as scams. If you got one of these, don't respond.</p>
+        </div>
+        <input className="input max-w-xs" placeholder="Search domain or keyword…" value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      {error && <ErrorBox msg={error} />}
+      {!filtered && !error && <Spinner />}
+      {filtered && filtered.length === 0 && <p className="card text-center text-slate-500">No confirmed scams{q ? ' match your search' : ' yet'}.</p>}
+      <div className="grid gap-4 md:grid-cols-2">
+        {filtered?.map((r) => (
+          <article key={r.id} className="card border-l-4 border-l-red-500">
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <div>
+                <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold uppercase text-white">Scam</span>
+                <span className="ml-2 text-xs text-slate-500">{CATEGORY_LABEL[r.category]} · confirmed {timeAgo(r.reviewed_at)}</span>
+              </div>
+              <span className="whitespace-nowrap rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{r.report_count} report{r.report_count > 1 ? 's' : ''}</span>
+            </div>
+            <p className="break-all font-mono text-base font-bold text-red-700">{r.domain || 'Message without link'}</p>
+            {r.url && <p className="break-all font-mono text-xs text-slate-400">{r.url}</p>}
+            {r.sample_message && <p className="mt-3 line-clamp-3 rounded-lg bg-slate-50 p-3 text-sm italic text-slate-600">"{r.sample_message}"</p>}
+            {r.reviewer_note && <p className="mt-3 text-sm text-slate-800">💬 <b>Reviewer:</b> {r.reviewer_note}</p>}
+            {r.warning_signs?.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {r.warning_signs.map((w: string) => <span key={w} className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700 ring-1 ring-red-100">⚠️ {w}</span>)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
